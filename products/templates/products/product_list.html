@@ -1,0 +1,375 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Products | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.pl-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.pl-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 46px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.pl-hero-frame h1 {
+    font-size: clamp(38px, 4.8vw, 58px);
+    line-height: 1.03;
+    letter-spacing: -2px;
+    margin: 14px 0 12px;
+    color: var(--ink);
+}
+
+.pl-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pl-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 520px;
+}
+
+.pl-stat-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    box-shadow: var(--shadow-card);
+    text-align: right;
+    min-width: 148px;
+}
+
+.pl-stat-box span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.pl-stat-box strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.pl-filter-band {
+    max-width: var(--max-w);
+    margin: 24px auto 0;
+    padding: 0 5%;
+}
+
+.pl-filter-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.pl-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.pl-filter-grid input,
+.pl-filter-grid select {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+    outline: none;
+    transition: all .2s ease;
+}
+
+.pl-filter-grid input:focus,
+.pl-filter-grid select:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(91, 82, 255, .12);
+}
+
+.pl-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.pl-chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.pl-chip:hover {
+    background: #e2e0ff;
+}
+
+.pl-chip.active {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+.wish-form { display: contents; }
+
+.wish-float {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .94);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: .2s ease;
+}
+
+.wish-float:hover {
+    color: #e11d48;
+    transform: scale(1.08);
+}
+
+.pl-empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-xl);
+    padding: 72px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 12px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 46px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(28px, 3.6vw, 40px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .pl-hero-frame {
+        padding: 36px 28px;
+    }
+
+    .pl-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .pl-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deal-card {
+        padding: 32px 24px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="pl-hero">
+    <div class="pl-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Curated Collection</span>
+            <h1>Explore <span>Products.</span></h1>
+            <p>Discover curated everyday essentials, modern fashion, and standout picks matching the ShopNest catalog.</p>
+        </div>
+
+        <div class="pl-stat-box">
+            <span>Showing</span>
+            <strong>{{ products|length }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="pl-filter-band">
+    <div class="pl-filter-card">
+        <form method="GET" action="{% url 'product_list' %}" class="pl-filter-grid">
+            <input
+                type="text"
+                name="q"
+                value="{{ request.GET.q|default:'' }}"
+                placeholder="Search products, brands and more..."
+                aria-label="Search products"
+            >
+
+            <select name="category" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-primary" style="height:46px;">Apply Filter</button>
+            <a href="{% url 'product_list' %}" class="btn-secondary" style="height:46px;">Reset</a>
+        </form>
+
+        {% if categories %}
+            <div class="pl-chips">
+                <a href="{% url 'product_list' %}" class="pl-chip {% if not request.GET.category %}active{% endif %}">All Items</a>
+                {% for category in categories %}
+                    <a
+                        href="{% url 'product_list' %}?category={{ category.slug }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                        class="pl-chip {% if request.GET.category == category.slug %}active{% endif %}"
+                    >{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section-shell" style="padding-top:36px;">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Catalog Grid</span>
+            <h2>Filtered Results</h2>
+            <p>Instant bag actions and direct product details.</p>
+        </div>
+        <a href="{% url 'home' %}" class="text-link">← Back to Home</a>
+    </div>
+
+    <div class="catalog-grid">
+        {% for product in products %}
+            <article class="item-card">
+                <div class="item-media">
+                    <span class="item-badge">{% cycle 'FEATURED' 'TOP PICK' 'NEW DROP' 'TRENDING' %}</span>
+
+                    {% if product.id %}
+                        <form method="POST" action="{% url 'wishlist_add' product.id %}" class="wish-form">
+                            {% csrf_token %}
+                            <button type="submit" class="wish-float" title="Add to wishlist" aria-label="Add {{ product.name }} to wishlist">♡</button>
+                        </form>
+                    {% endif %}
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                        <span style="font-size:52px;">🛍️</span>
+                    {% endif %}
+                </div>
+
+                <div class="item-body">
+                    {% if product.category %}<span class="item-cat">{{ product.category.name }}</span>{% endif %}
+                    <h3>{{ product.name }}</h3>
+                    <div class="price-tag">₹{{ product.price }}</div>
+
+                    {% if product.id %}
+                        <form method="POST" action="{% url 'cart_add' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="card-cta">Add to Cart +</button>
+                        </form>
+                    {% endif %}
+
+                    {% if product.slug %}
+                        <a href="{% url 'product_detail' product.slug %}" class="card-sublink">View Details →</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="pl-empty">
+                <div style="font-size:46px;margin-bottom:12px;">⌕</div>
+                <h2 style="font-size:26px;margin-bottom:8px;">No matching products found</h2>
+                <p style="color:var(--muted);margin-bottom:22px;">Try clearing your search filter or exploring another category.</p>
+                <a href="{% url 'product_list' %}" class="btn-primary">View All Products →</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="deal-band">
+    <div class="deal-card">
+        <div>
+            <span>EXPRESS BAG</span>
+            <h2>Ready to Review Your Picks?</h2>
+            <p>Head straight to your cart to update quantities and complete checkout.</p>
+        </div>
+        <a href="{% url 'cart_view' %}" class="deal-btn">Open Cart →</a>
+    </div>
+</section>
+{% endblock %}

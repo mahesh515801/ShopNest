@@ -1,0 +1,326 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ product.name }} | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.pd-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.pd-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 40px 44px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 74%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.pd-stage {
+    position: relative;
+    min-height: 390px;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lift);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pd-stage img {
+    max-height: 340px;
+    width: 100%;
+    object-fit: contain;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.pd-stage:hover img {
+    transform: scale(1.05);
+}
+
+.pd-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.pd-crumb a {
+    color: var(--primary);
+}
+
+.pd-info h1 {
+    font-size: clamp(30px, 3.8vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -1.5px;
+    margin: 10px 0 16px;
+    color: var(--ink);
+}
+
+.pd-price-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+}
+
+.pd-price {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.pd-stock {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pd-stock.out {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.pd-desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.78;
+    margin-bottom: 24px;
+}
+
+.pd-buy-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.pd-qty-form {
+    display: flex;
+    gap: 10px;
+}
+
+.pd-qty-input {
+    width: 84px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    outline-color: var(--primary);
+}
+
+.pd-trust-strip {
+    max-width: var(--max-w);
+    margin: 24px auto 0;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pd-trust-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+}
+
+.pd-trust-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.pd-trust-tile h4 {
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.pd-trust-tile p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+    .pd-hero-frame {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+    }
+
+    .pd-stage {
+        min-height: 300px;
+    }
+
+    .pd-buy-row,
+    .pd-trust-strip {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="pd-hero">
+    <div class="pd-hero-frame">
+        <div class="pd-stage">
+            <span class="item-badge">FEATURED</span>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <span style="font-size:84px;">🛍️</span>
+            {% endif %}
+        </div>
+
+        <div class="pd-info">
+            <nav class="pd-crumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span>/</span>
+                <a href="{% url 'product_list' %}">Products</a>
+                {% if product.category %}
+                    <span>/</span>
+                    <a href="{% url 'product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a>
+                {% endif %}
+            </nav>
+
+            {% if product.category %}
+                <span class="eyebrow">{{ product.category.name }}</span>
+            {% endif %}
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="pd-price-box">
+                <span class="pd-price">₹{{ product.price }}</span>
+                {% if product.stock > 0 %}
+                    <span class="pd-stock">● In Stock ({{ product.stock }})</span>
+                {% else %}
+                    <span class="pd-stock out">Out of Stock</span>
+                {% endif %}
+            </div>
+
+            {% if product.description %}
+                <p class="pd-desc">{{ product.description }}</p>
+            {% endif %}
+
+            <div class="pd-buy-row">
+                <form method="POST" action="{% url 'cart_add' product.id %}" class="pd-qty-form">
+                    {% csrf_token %}
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        {% if product.stock %}max="{{ product.stock }}"{% endif %}
+                        class="pd-qty-input"
+                        aria-label="Quantity"
+                        {% if product.stock == 0 %}disabled{% endif %}
+                    >
+                    <button type="submit" class="btn-primary" style="flex:1;height:48px;" {% if product.stock == 0 %}disabled{% endif %}>
+                        Add to Cart +
+                    </button>
+                </form>
+
+                <form method="POST" action="{% url 'wishlist_add' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-secondary" style="width:100%;height:48px;">♡ Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pd-trust-strip">
+    <div class="pd-trust-tile">
+        <div class="pd-trust-badge">🔒</div>
+        <div><h4>Secure Checkout</h4><p>Protected order flow</p></div>
+    </div>
+    <div class="pd-trust-tile">
+        <div class="pd-trust-badge">🚚</div>
+        <div><h4>Fast Dispatch</h4><p>Carefully packed</p></div>
+    </div>
+    <div class="pd-trust-tile">
+        <div class="pd-trust-badge">📦</div>
+        <div><h4>Order Tracking</h4><p>Status updates</p></div>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">More to Explore</span>
+            <h2>Related Products</h2>
+            <p>Similar picks from your catalog.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="text-link">View All →</a>
+    </div>
+
+    <div class="catalog-grid">
+        {% for item in related_products %}
+            <article class="item-card">
+                <div class="item-media">
+                    <span class="item-badge">SIMILAR</span>
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+                    {% else %}
+                        <span style="font-size:48px;">🛍️</span>
+                    {% endif %}
+                </div>
+                <div class="item-body">
+                    {% if item.category %}<span class="item-cat">{{ item.category.name }}</span>{% endif %}
+                    <h3>{{ item.name }}</h3>
+                    <div class="price-tag">₹{{ item.price }}</div>
+                    {% if item.slug %}
+                        <a class="card-cta" href="{% url 'product_detail' item.slug %}">View Details</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

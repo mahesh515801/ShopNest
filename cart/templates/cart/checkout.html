@@ -1,0 +1,296 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Checkout | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.co-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.co-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 44px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.co-hero-frame h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.03;
+    letter-spacing: -1.9px;
+    margin: 14px 0 10px;
+    color: var(--ink);
+}
+
+.co-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.co-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 520px;
+}
+
+.co-wrap {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5% 12px;
+}
+
+.co-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.co-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+}
+
+.co-card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--ink);
+}
+
+.co-field {
+    margin-bottom: 16px;
+}
+
+.co-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.co-field input,
+.co-field textarea,
+.co-field select {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+    outline-color: var(--primary);
+}
+
+.co-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.co-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.co-pay-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.co-pay-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.co-pay-tile input {
+    width: auto;
+    accent-color: var(--primary);
+}
+
+.co-summary {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lift);
+}
+
+.co-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.co-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.co-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 18px 0 22px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.co-total strong {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+@media (max-width: 960px) {
+    .co-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .co-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 680px) {
+    .co-hero-frame,
+    .co-card,
+    .co-summary {
+        padding: 28px 22px;
+    }
+
+    .co-grid-2,
+    .co-grid-3,
+    .co-pay-options {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="co-hero">
+    <div class="co-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Secure Order</span>
+            <h1>Final <span>Checkout.</span></h1>
+            <p>Confirm your shipping address, choose a payment method, and place your order.</p>
+        </div>
+        <a href="{% url 'cart_view' %}" class="btn-secondary">← Back to Cart</a>
+    </div>
+</section>
+
+<div class="co-wrap">
+    <form method="POST" action="{% url 'checkout' %}" class="co-layout" id="checkoutForm">
+        {% csrf_token %}
+
+        <div class="co-card">
+            <span class="eyebrow">Step 1 · Shipping</span>
+            <h2 style="margin-top:10px;">Delivery Details</h2>
+
+            <div class="co-grid-2">
+                <div class="co-field">
+                    <label for="id_full_name">Full Name</label>
+                    <input type="text" id="id_full_name" name="full_name" value="{{ request.POST.full_name|default:user.get_full_name|default:user.username }}" maxlength="150" required>
+                </div>
+                <div class="co-field">
+                    <label for="id_email">Email Address</label>
+                    <input type="email" id="id_email" name="email" value="{{ request.POST.email|default:user.email|default:'' }}" maxlength="254" required>
+                </div>
+            </div>
+
+            <div class="co-field">
+                <label for="id_phone">Phone Number</label>
+                <input type="tel" id="id_phone" name="phone" value="{{ request.POST.phone|default:'' }}" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="co-field">
+                <label for="id_address">Street Address</label>
+                <textarea id="id_address" name="address" rows="3" required>{{ request.POST.address|default:'' }}</textarea>
+            </div>
+
+            <div class="co-grid-3">
+                <div class="co-field">
+                    <label for="id_city">City</label>
+                    <input type="text" id="id_city" name="city" value="{{ request.POST.city|default:'' }}" maxlength="100" required>
+                </div>
+                <div class="co-field">
+                    <label for="id_state">State</label>
+                    <input type="text" id="id_state" name="state" value="{{ request.POST.state|default:'' }}" maxlength="100" required>
+                </div>
+                <div class="co-field">
+                    <label for="id_pincode">PIN Code</label>
+                    <input type="text" id="id_pincode" name="pincode" value="{{ request.POST.pincode|default:'' }}" placeholder="6-digit PIN" maxlength="6" pattern="[0-9]{6}" required>
+                </div>
+            </div>
+
+            <span class="eyebrow" style="margin-top:14px;">Step 2 · Payment</span>
+            <h2 style="margin-top:10px;">Payment Method</h2>
+            <div class="co-pay-options">
+                <label class="co-pay-tile">
+                    <input type="radio" name="payment_method" value="cod" checked>
+                    <span>Cash on Delivery</span>
+                </label>
+                <label class="co-pay-tile">
+                    <input type="radio" name="payment_method" value="upi">
+                    <span>UPI / Instant Pay</span>
+                </label>
+            </div>
+        </div>
+
+        <aside class="co-summary">
+            <h2>Order Summary</h2>
+
+            {% for item in cart_items %}
+                <div class="co-item">
+                    <div>
+                        <strong>{{ item.product.name }}</strong>
+                        <small>Qty: {{ item.quantity }}</small>
+                    </div>
+                    <strong>₹{{ item.subtotal }}</strong>
+                </div>
+            {% endfor %}
+
+            <div class="co-total">
+                <span>Total</span>
+                <strong>₹{{ total }}</strong>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;">Place Order →</button>
+        </aside>
+    </form>
+</div>
+{% endblock %}

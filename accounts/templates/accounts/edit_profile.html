@@ -1,0 +1,367 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Edit Profile | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.ep-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.ep-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 44px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.ep-hero-frame h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.03;
+    letter-spacing: -1.9px;
+    margin: 14px 0 10px;
+    color: var(--ink);
+}
+
+.ep-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ep-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 520px;
+}
+
+.ep-wrap {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5% 12px;
+}
+
+.ep-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .8fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.ep-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+}
+
+.ep-card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--ink);
+}
+
+.ep-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ep-field {
+    margin-bottom: 16px;
+}
+
+.ep-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.ep-field input,
+.ep-field textarea,
+.ep-field select {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+    outline-color: var(--primary);
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.ep-field input:focus,
+.ep-field textarea:focus,
+.ep-field select:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(91, 82, 255, .12);
+}
+
+.ep-error {
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.ep-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.ep-aside {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lift);
+}
+
+.ep-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: var(--primary-soft);
+    border: 1px solid #dcd9ff;
+    margin-bottom: 18px;
+}
+
+.ep-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, var(--primary) 0%, #9b6dff 100%);
+    color: var(--surface);
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ep-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ep-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.ep-meta-row span {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.ep-meta-row strong {
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 42px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+    .ep-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ep-aside {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .ep-hero-frame,
+    .ep-card,
+    .ep-aside,
+    .deal-card {
+        padding: 28px 22px;
+    }
+
+    .ep-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% with profile=user_profile|default:user %}
+<section class="ep-hero">
+    <div class="ep-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Account Settings</span>
+            <h1>Edit <span>Profile.</span></h1>
+            <p>Keep your name and email address up to date for receipts and order updates.</p>
+        </div>
+
+        <a href="{% url 'my_account' %}" class="btn-secondary">← Back to Account</a>
+    </div>
+</section>
+
+<div class="ep-wrap">
+    <div class="ep-layout">
+        <form method="POST" class="ep-card">
+            {% csrf_token %}
+            <span class="eyebrow">Personal Details</span>
+            <h2 style="margin-top:10px;">Update Your Profile</h2>
+
+            <div class="ep-grid-2">
+                <div class="ep-field">
+                    <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}
+                        <div class="ep-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="ep-field">
+                    <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}
+                        <div class="ep-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="ep-field">
+                <label for="{{ form.email.id_for_label }}">Email Address</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}
+                    <div class="ep-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="ep-error" style="margin-bottom:14px;">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="ep-actions">
+                <button type="submit" class="btn-primary">Save Changes →</button>
+                <a href="{% url 'my_account' %}" class="btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+        <aside class="ep-aside">
+            <h2>Current Snapshot</h2>
+
+            <div class="ep-avatar-row">
+                <div class="ep-avatar">
+                    {{ profile.first_name|default:profile.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <strong style="font-family:'Outfit',sans-serif;font-size:17px;color:var(--ink);display:block;">
+                        {{ profile.get_full_name|default:profile.username }}
+                    </strong>
+                    <span style="font-size:13px;color:var(--muted);">{{ profile.email|default:"No email" }}</span>
+                </div>
+            </div>
+
+            <div class="ep-meta-list">
+                <div class="ep-meta-row">
+                    <span>Username</span>
+                    <strong>{{ profile.username }}</strong>
+                </div>
+                <div class="ep-meta-row">
+                    <span>Member Since</span>
+                    <strong>{{ profile.date_joined|date:"M d, Y" }}</strong>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endwith %}
+
+<section class="deal-band">
+    <div class="deal-card">
+        <div>
+            <span>ORDERS &amp; SAVED ITEMS</span>
+            <h2>Everything Ready for Checkout?</h2>
+            <p>Review your order history or jump straight to your cart.</p>
+        </div>
+        <a href="{% url 'order_history' %}" class="deal-btn">Order History →</a>
+    </div>
+</section>
+{% endblock %}

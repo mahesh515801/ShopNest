@@ -1,0 +1,459 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Order #{{ order.id }} | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.od-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.od-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 44px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.od-hero-frame h1 {
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -1.8px;
+    margin: 14px 0 10px;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.od-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.od-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 540px;
+}
+
+.od-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.od-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.od-wrap {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5% 12px;
+}
+
+.od-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.od-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.od-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-card);
+}
+
+.od-card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--ink);
+}
+
+.od-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.od-item-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.od-item-row:hover {
+    transform: translateY(-3px);
+    border-color: #d3cfff;
+    box-shadow: var(--shadow-card);
+}
+
+.od-thumb {
+    width: 78px;
+    height: 78px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.od-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.od-item-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.od-item-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.od-item-price {
+    text-align: right;
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.od-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.od-meta-box {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+}
+
+.od-meta-box span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.od-meta-box strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.od-address {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    border: 1px solid #dcd9ff;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.72;
+}
+
+.od-summary {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lift);
+}
+
+.od-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.od-summary-row strong {
+    color: var(--ink);
+    text-transform: capitalize;
+}
+
+.od-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 18px 0 22px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.od-total span {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.od-total strong {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 42px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+    .od-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .od-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .od-hero-frame,
+    .od-card,
+    .od-summary,
+    .deal-card {
+        padding: 28px 22px;
+    }
+
+    .od-meta-grid,
+    .od-item-row {
+        grid-template-columns: 1fr;
+    }
+
+    .od-item-price {
+        text-align: left;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="od-hero">
+    <div class="od-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Order Breakdown</span>
+            <h1>Order <span>#{{ order.id }}</span></h1>
+            <p>Placed on {{ order.created_at|date:"M d, Y · h:i A" }}. Review item quantities, delivery address, and payment summary.</p>
+        </div>
+
+        <div class="od-hero-actions">
+            <span class="od-status-pill">● {{ order.status|default:"Placed" }}</span>
+            <a href="{% url 'order_history' %}" class="btn-secondary">← Order History</a>
+        </div>
+    </div>
+</section>
+
+<div class="od-wrap">
+    <div class="od-layout">
+        <div class="od-stack">
+            <section class="od-card">
+                <span class="eyebrow">Line Items</span>
+                <h2 style="margin-top:10px;">Products in This Order</h2>
+
+                <div class="od-items">
+                    {% for item in order.items.all %}
+                        <article class="od-item-row">
+                            <div class="od-thumb">
+                                {% if item.product and item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product_name|default:item.product.name }}">
+                                {% else %}
+                                    <span style="font-size:28px;">🛍️</span>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <div class="od-item-title">
+                                    {% if item.product and item.product.slug %}
+                                        <a href="{% url 'product_detail' item.product.slug %}">{{ item.product_name|default:item.product.name }}</a>
+                                    {% else %}
+                                        {{ item.product_name|default:item.product.name }}
+                                    {% endif %}
+                                </div>
+                                <div class="od-item-meta">Quantity: {{ item.quantity }} · Unit price: ₹{{ item.price }}</div>
+                            </div>
+
+                            <div class="od-item-price">₹{{ item.price }}</div>
+                        </article>
+                    {% empty %}
+                        <div class="od-meta-box">
+                            <strong>No line items recorded for this order.</strong>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="od-card">
+                <span class="eyebrow">Fulfillment</span>
+                <h2 style="margin-top:10px;">Shipping &amp; Contact</h2>
+
+                <div class="od-meta-grid">
+                    <div class="od-meta-box">
+                        <span>Recipient</span>
+                        <strong>{{ order.full_name|default:user.get_full_name|default:user.username }}</strong>
+                    </div>
+                    <div class="od-meta-box">
+                        <span>Phone</span>
+                        <strong>{{ order.phone|default:"—" }}</strong>
+                    </div>
+                    <div class="od-meta-box">
+                        <span>Email</span>
+                        <strong>{{ order.email|default:"—" }}</strong>
+                    </div>
+                    <div class="od-meta-box">
+                        <span>PIN Code</span>
+                        <strong>{{ order.pincode|default:"—" }}</strong>
+                    </div>
+                </div>
+
+                <div class="od-address">
+                    <strong>Delivery Address</strong><br>
+                    {{ order.address }}<br>
+                    {{ order.city }}{% if order.state %}, {{ order.state }}{% endif %}{% if order.pincode %} - {{ order.pincode }}{% endif %}
+                </div>
+            </section>
+        </div>
+
+        <aside class="od-summary">
+            <h2>Payment Summary</h2>
+
+            <div class="od-summary-row">
+                <span>Order ID</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+            <div class="od-summary-row">
+                <span>Status</span>
+                <strong>{{ order.status|default:"Placed" }}</strong>
+            </div>
+            <div class="od-summary-row">
+                <span>Items Count</span>
+                <strong>{{ order.items.all|length }}</strong>
+            </div>
+
+            <div class="od-total">
+                <span>Total</span>
+                <strong>₹{{ order.total_amount }}</strong>
+            </div>
+
+            <a href="{% url 'product_list' %}" class="btn-primary" style="width:100%;">Buy Again →</a>
+            <a href="{% url 'order_history' %}" class="btn-secondary" style="width:100%;margin-top:10px;">All Orders</a>
+        </aside>
+    </div>
+</div>
+
+<section class="deal-band">
+    <div class="deal-card">
+        <div>
+            <span>NEED ANYTHING ELSE?</span>
+            <h2>Explore More ShopNest Picks</h2>
+            <p>Check out new arrivals or review items saved in your wishlist.</p>
+        </div>
+        <a href="{% url 'wishlist' %}" class="deal-btn">Open Wishlist →</a>
+    </div>
+</section>
+{% endblock %}

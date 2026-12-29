@@ -1,0 +1,513 @@
+{% extends 'products/base.html' %}
+
+{% block title %}My Account | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.acc-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.acc-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 44px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.acc-hero-frame h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.03;
+    letter-spacing: -1.9px;
+    margin: 14px 0 10px;
+    color: var(--ink);
+}
+
+.acc-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.acc-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 540px;
+}
+
+.acc-hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.acc-stats {
+    max-width: var(--max-w);
+    margin: 24px auto 0;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.acc-stat-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+    transition: transform .22s ease, border-color .22s ease;
+}
+
+.acc-stat-tile:hover {
+    transform: translateY(-3px);
+    border-color: #d3cfff;
+}
+
+.acc-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.acc-stat-tile span {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.acc-stat-tile strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.acc-wrap {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5% 12px;
+}
+
+.acc-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, .85fr) minmax(0, 1.45fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.acc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-card);
+}
+
+.acc-card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--ink);
+}
+
+.acc-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    margin-bottom: 20px;
+}
+
+.acc-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--primary) 0%, #9b6dff 100%);
+    color: var(--surface);
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.acc-profile-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.acc-profile-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+    word-break: break-word;
+}
+
+.acc-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.acc-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.acc-info-row span {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.acc-info-row strong {
+    color: var(--ink);
+    text-align: right;
+    word-break: break-word;
+}
+
+.acc-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.acc-orders {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.acc-order-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1.4fr) 120px 120px;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.acc-order-row:hover {
+    transform: translateY(-3px);
+    border-color: #d3cfff;
+    box-shadow: var(--shadow-card);
+}
+
+.acc-order-id {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.acc-order-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.acc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.acc-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.acc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    justify-self: start;
+}
+
+.acc-order-total {
+    text-align: right;
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.acc-empty {
+    padding: 44px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--line);
+    background: var(--canvas);
+    text-align: center;
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 42px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+    .acc-stats,
+    .acc-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-order-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .acc-order-total {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .acc-hero-frame,
+    .acc-card,
+    .deal-card {
+        padding: 28px 22px;
+    }
+
+    .acc-links,
+    .acc-order-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% with profile=user_profile|default:user %}
+<section class="acc-hero">
+    <div class="acc-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Account Hub</span>
+            <h1>Welcome, <span>{{ profile.get_full_name|default:profile.username }}.</span></h1>
+            <p>Manage your profile details, jump to your bag or saved wishlist, and review recent orders.</p>
+        </div>
+
+        <div class="acc-hero-actions">
+            <a href="{% url 'edit_profile' %}" class="btn-primary">Edit Profile →</a>
+            <a href="{% url 'order_history' %}" class="btn-secondary">Order History</a>
+        </div>
+    </div>
+</section>
+
+<section class="acc-stats">
+    <div class="acc-stat-tile">
+        <div class="acc-stat-icon">📦</div>
+        <div>
+            <span>Total Orders</span>
+            <strong>{{ total_orders|default:0 }}</strong>
+        </div>
+    </div>
+    <div class="acc-stat-tile">
+        <div class="acc-stat-icon">💳</div>
+        <div>
+            <span>Total Spent</span>
+            <strong>₹{{ total_spent|default:"0.00" }}</strong>
+        </div>
+    </div>
+    <div class="acc-stat-tile">
+        <div class="acc-stat-icon">🛒</div>
+        <div>
+            <span>Recent Orders</span>
+            <strong>{{ recent_orders|length|default:0 }}</strong>
+        </div>
+    </div>
+</section>
+
+<div class="acc-wrap">
+    <div class="acc-layout">
+        <aside class="acc-card">
+            <span class="eyebrow">Profile</span>
+            <h2 style="margin-top:10px;">Account Details</h2>
+
+            <div class="acc-profile-box">
+                <div class="acc-avatar">
+                    {{ profile.first_name|default:profile.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <div class="acc-profile-name">{{ profile.get_full_name|default:profile.username }}</div>
+                    <div class="acc-profile-sub">{{ profile.email|default:"No email on file" }}</div>
+                </div>
+            </div>
+
+            <div class="acc-info-list">
+                <div class="acc-info-row">
+                    <span>Username</span>
+                    <strong>{{ profile.username }}</strong>
+                </div>
+                <div class="acc-info-row">
+                    <span>Email</span>
+                    <strong>{{ profile.email|default:"—" }}</strong>
+                </div>
+                <div class="acc-info-row">
+                    <span>Member Since</span>
+                    <strong>{{ profile.date_joined|date:"M d, Y" }}</strong>
+                </div>
+            </div>
+
+            <div class="acc-links">
+                <a href="{% url 'edit_profile' %}" class="btn-primary">Edit Profile</a>
+                <a href="{% url 'order_history' %}" class="btn-secondary">Order History</a>
+                <a href="{% url 'cart_view' %}" class="btn-secondary">Open Cart</a>
+                <a href="{% url 'wishlist' %}" class="btn-secondary">Wishlist</a>
+            </div>
+        </aside>
+
+        <section class="acc-card">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+                <div>
+                    <span class="eyebrow">Recent Activity</span>
+                    <h2 style="margin-top:10px;margin-bottom:0;">Recent Orders</h2>
+                </div>
+                <a href="{% url 'order_history' %}" class="text-link">View All →</a>
+            </div>
+
+            {% if recent_orders %}
+                <div class="acc-orders">
+                    {% for order in recent_orders %}
+                        <article class="acc-order-row">
+                            <div>
+                                <div class="acc-order-id">#{{ order.id }}</div>
+                                <div class="acc-order-date">{{ order.created_at|date:"M d, Y" }}</div>
+                            </div>
+
+                            <div class="acc-pills">
+                                {% for item in order.items.all %}
+                                    <span class="acc-pill">{{ item.product_name|default:item.product.name }} × {{ item.quantity }}</span>
+                                {% empty %}
+                                    <span class="acc-pill">Order recorded</span>
+                                {% endfor %}
+                            </div>
+
+                            <span class="acc-status">● {{ order.status|default:"Placed" }}</span>
+
+                            <div class="acc-order-total">₹{{ order.total_amount }}</div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="acc-empty">
+                    <div style="font-size:38px;margin-bottom:10px;">📦</div>
+                    <h3 style="font-size:20px;margin-bottom:6px;">No orders placed yet</h3>
+                    <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Start shopping to see your order receipts here.</p>
+                    <a href="{% url 'product_list' %}" class="btn-primary">Shop Now →</a>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endwith %}
+
+<section class="deal-band">
+    <div class="deal-card">
+        <div>
+            <span>QUICK RESTOCK</span>
+            <h2>Ready for Your Next Order?</h2>
+            <p>Jump back into the ShopNest catalog or check out items waiting in your bag.</p>
+        </div>
+        <a href="{% url 'cart_view' %}" class="deal-btn">Go to Cart →</a>
+    </div>
+</section>
+{% endblock %}

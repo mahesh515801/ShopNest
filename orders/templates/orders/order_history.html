@@ -1,0 +1,272 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Order History | ShopNest{% endblock %}
+
+{% block extra_css %}
+<style>
+.oh-hero {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.oh-hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 44px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.oh-hero-frame h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.03;
+    letter-spacing: -1.9px;
+    margin: 14px 0 10px;
+    color: var(--ink);
+}
+
+.oh-hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.oh-hero-frame p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 520px;
+}
+
+.oh-wrap {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5% 12px;
+}
+
+.oh-ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.oh-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1.5fr) 150px 140px;
+    gap: 20px;
+    align-items: center;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.oh-row:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: #d3cfff;
+}
+
+.oh-id {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.oh-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.oh-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.oh-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.oh-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    justify-self: start;
+}
+
+.oh-total {
+    text-align: right;
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.oh-empty {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-xl);
+    padding: 72px 28px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 28px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 42px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .oh-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .oh-total {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .oh-hero-frame,
+    .deal-card {
+        padding: 32px 24px;
+    }
+
+    .oh-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="oh-hero">
+    <div class="oh-hero-frame">
+        <div>
+            <span class="eyebrow">✦ Purchase Ledger</span>
+            <h1>Order <span>History.</span></h1>
+            <p>Track past purchases, item breakdowns, and delivery statuses in one place.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="btn-primary">Shop Again →</a>
+    </div>
+</section>
+
+<div class="oh-wrap">
+    {% if orders %}
+        <div class="oh-ledger">
+            {% for order in orders %}
+                <article class="oh-row">
+                    <div>
+                        <div class="oh-id">#{{ order.id }}</div>
+                        <div class="oh-date">{{ order.created_at|date:"M d, Y" }}</div>
+                    </div>
+
+                    <div class="oh-pills">
+                        {% for item in order.items.all %}
+                            <span class="oh-pill">{{ item.product_name|default:item.product.name }} × {{ item.quantity }}</span>
+                        {% empty %}
+                            <span class="oh-pill">Order recorded</span>
+                        {% endfor %}
+                    </div>
+
+                    <span class="oh-status">● {{ order.status|default:"Placed" }}</span>
+
+                    <div class="oh-total">₹{{ order.total_amount }}</div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="oh-empty">
+            <div style="font-size:44px;margin-bottom:12px;">📦</div>
+            <h2 style="font-size:26px;margin-bottom:8px;">No orders yet</h2>
+            <p style="color:var(--muted);margin-bottom:22px;">Once you complete checkout, your receipts show up here.</p>
+            <a href="{% url 'product_list' %}" class="btn-primary">Browse Catalog →</a>
+        </div>
+    {% endif %}
+</div>
+
+<section class="deal-band">
+    <div class="deal-card">
+        <div>
+            <span>ACCOUNT HUB</span>
+            <h2>Manage Profile &amp; Saved Picks</h2>
+            <p>Jump to your account overview or revisit items saved in your wishlist.</p>
+        </div>
+        <a href="{% url 'wishlist' %}" class="deal-btn">Open Wishlist →</a>
+    </div>
+</section>
+{% endblock %}

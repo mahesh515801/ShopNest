@@ -1,0 +1,503 @@
+{% extends 'products/base.html' %}
+
+{% block title %}ShopNest | Shop Smarter{% endblock %}
+
+{% block extra_css %}
+<style>
+.hero-bento {
+    max-width: var(--max-w);
+    margin: 6px auto 0;
+    padding: 0 5%;
+}
+
+.hero-frame {
+    border-radius: var(--radius-xl);
+    padding: 56px 52px;
+    background:
+        radial-gradient(640px circle at 88% 18%, rgba(91, 82, 255, .18), transparent 58%),
+        radial-gradient(460px circle at 15% 88%, rgba(255, 122, 61, .12), transparent 55%),
+        linear-gradient(135deg, #f2f1ff 0%, #ffffff 72%);
+    border: 1px solid #e1dfff;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 44px;
+    align-items: center;
+}
+
+.hero-frame h1 {
+    font-size: clamp(42px, 5.2vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -2.2px;
+    margin: 16px 0 18px;
+    color: var(--ink);
+}
+
+.hero-frame h1 span {
+    background: linear-gradient(120deg, var(--primary) 0%, #9b6dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-frame p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.hero-spotlight {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-lift);
+}
+
+.hero-spotlight-media {
+    height: 300px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #f5f5fc 0%, #eaeaf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-spotlight-media img {
+    max-height: 260px;
+    object-fit: contain;
+    transition: transform .45s ease;
+}
+
+.hero-spotlight:hover .hero-spotlight-media img {
+    transform: scale(1.05);
+}
+
+.hero-spotlight-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.hero-spotlight-meta strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.hero-spotlight-meta span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.trust-strip {
+    max-width: var(--max-w);
+    margin: 24px auto 0;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.trust-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+}
+
+.trust-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.trust-tile h4 {
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.trust-tile p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cat-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px 18px;
+    text-align: center;
+    transition: all .28s ease;
+}
+
+.cat-tile:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: #d3cfff;
+}
+
+.cat-tile-thumb {
+    width: 100%;
+    height: 112px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--primary-soft) 0%, #ffffff 100%);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cat-tile-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-tile h3 {
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.cat-tile span {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.wish-form { display: contents; }
+
+.wish-float {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .94);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: .2s ease;
+}
+
+.wish-float:hover {
+    color: #e11d48;
+    transform: scale(1.08);
+}
+
+.deal-band {
+    max-width: var(--max-w);
+    margin: 12px auto 0;
+    padding: 0 5%;
+}
+
+.deal-card {
+    border-radius: var(--radius-xl);
+    padding: 46px 52px;
+    background: linear-gradient(125deg, #111420 0%, #2a256a 55%, var(--primary) 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lift);
+}
+
+.deal-card span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8c4ff;
+}
+
+.deal-card h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    margin: 8px 0 6px;
+}
+
+.deal-card p {
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+.deal-btn {
+    padding: 14px 26px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    transition: transform .2s ease;
+}
+
+.deal-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+    .hero-frame {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+    }
+
+    .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .trust-strip,
+    .cat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deal-card {
+        padding: 32px 24px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% with catalog=featured_products|default:products %}
+{% with favorites=best_sellers|default:products %}
+
+<section class="hero-bento">
+    <div class="hero-frame">
+        <div>
+            <span class="eyebrow">✦ Mega Sale Is Live</span>
+            <h1>Shop Smarter,<br><span>Live Better.</span></h1>
+            <p>Discover curated everyday essentials, modern fashion, and standout deals inside one calm, high-speed storefront.</p>
+            <div class="hero-actions">
+                <a href="{% url 'product_list' %}" class="btn-primary">Explore Collection →</a>
+                <a href="#deals" class="btn-secondary">View Deals</a>
+            </div>
+        </div>
+
+        {% with hero_item=catalog|first %}
+        <div class="hero-spotlight">
+            <div class="hero-spotlight-media">
+                {% if hero_item and hero_item.image %}
+                    <img src="{{ hero_item.image.url }}" alt="{{ hero_item.name }}">
+                {% else %}
+                    <span style="font-size:74px;">🛍️</span>
+                {% endif %}
+            </div>
+            {% if hero_item %}
+                <div class="hero-spotlight-meta">
+                    <div>
+                        <div class="item-cat">Spotlight Pick</div>
+                        <strong>{{ hero_item.name }}</strong>
+                    </div>
+                    <span>₹{{ hero_item.price }}</span>
+                </div>
+            {% endif %}
+        </div>
+        {% endwith %}
+    </div>
+</section>
+
+<section class="trust-strip">
+    <div class="trust-tile">
+        <div class="trust-badge">🚚</div>
+        <div><h4>Free Shipping</h4><p>On orders above ₹499</p></div>
+    </div>
+    <div class="trust-tile">
+        <div class="trust-badge">🔒</div>
+        <div><h4>Secure Checkout</h4><p>Protected order flow</p></div>
+    </div>
+    <div class="trust-tile">
+        <div class="trust-badge">↩️</div>
+        <div><h4>Easy Returns</h4><p>7-day return window</p></div>
+    </div>
+    <div class="trust-tile">
+        <div class="trust-badge">⚡</div>
+        <div><h4>Fast Support</h4><p>Always-on assistance</p></div>
+    </div>
+</section>
+
+{% if categories %}
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Categories</span>
+            <h2>Browse by Category</h2>
+            <p>Jump straight into the departments people love most.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="text-link">View All →</a>
+    </div>
+
+    <div class="cat-grid">
+        {% for category in categories %}
+            <a href="{% url 'product_list' %}?category={{ category.slug }}" class="cat-tile">
+                <div class="cat-tile-thumb">
+                    {% if 'accessor' in category.name|lower %}
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=300&h=300&fit=crop" alt="{{ category.name }}" loading="lazy">
+                    {% elif 'electron' in category.name|lower %}
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="{{ category.name }}" loading="lazy">
+                    {% elif 'fashion' in category.name|lower %}
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&h=300&fit=crop" alt="{{ category.name }}" loading="lazy">
+                    {% elif 'foot' in category.name|lower %}
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="{{ category.name }}" loading="lazy">
+                    {% elif 'home' in category.name|lower or 'living' in category.name|lower %}
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&h=300&fit=crop" alt="{{ category.name }}" loading="lazy">
+                    {% else %}
+                        <span style="font-size:36px;">🛍️</span>
+                    {% endif %}
+                </div>
+                <h3>{{ category.name }}</h3>
+                <span>Explore →</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if catalog %}
+<section class="section-shell" style="padding-top:16px;">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Trending Now</span>
+            <h2>Featured Products</h2>
+            <p>Handpicked releases with clean pricing and instant bag actions.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="text-link">View All →</a>
+    </div>
+
+    <div class="catalog-grid">
+        {% for product in catalog|slice:":8" %}
+            <article class="item-card">
+                <div class="item-media">
+                    <span class="item-badge">FEATURED</span>
+                    <form method="POST" action="{% url 'wishlist_add' product.id %}" class="wish-form">
+                        {% csrf_token %}
+                        <button type="submit" class="wish-float" title="Add to wishlist" aria-label="Add {{ product.name }} to wishlist">♡</button>
+                    </form>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                        <span style="font-size:52px;">🛍️</span>
+                    {% endif %}
+                </div>
+                <div class="item-body">
+                    {% if product.category %}<span class="item-cat">{{ product.category.name }}</span>{% endif %}
+                    <h3>{{ product.name }}</h3>
+                    <div class="price-tag">₹{{ product.price }}</div>
+                    <form method="POST" action="{% url 'cart_add' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="card-cta">Add to Cart +</button>
+                    </form>
+                    {% if product.slug %}
+                        <a href="{% url 'product_detail' product.slug %}" class="card-sublink">View Details →</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="deal-band" id="deals">
+    <div class="deal-card">
+        <div>
+            <span>LIMITED TIME OFFER</span>
+            <h2>Save Up to 50% on Best Sellers</h2>
+            <p>Fresh drops across fashion, tech, and daily living—while stock lasts.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="deal-btn">Shop Deals →</a>
+    </div>
+</section>
+
+{% if favorites %}
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Customer Favorites</span>
+            <h2>Best Sellers</h2>
+            <p>Top-rated picks chosen by ShopNest shoppers.</p>
+        </div>
+        <a href="{% url 'product_list' %}" class="text-link">View All →</a>
+    </div>
+
+    <div class="catalog-grid">
+        {% for product in favorites|slice:":4" %}
+            <article class="item-card">
+                <div class="item-media">
+                    <span class="item-badge">TOP PICK</span>
+                    <form method="POST" action="{% url 'wishlist_add' product.id %}" class="wish-form">
+                        {% csrf_token %}
+                        <button type="submit" class="wish-float" title="Add to wishlist" aria-label="Add {{ product.name }} to wishlist">♡</button>
+                    </form>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                        <span style="font-size:52px;">🛍️</span>
+                    {% endif %}
+                </div>
+                <div class="item-body">
+                    {% if product.category %}<span class="item-cat">{{ product.category.name }}</span>{% endif %}
+                    <h3>{{ product.name }}</h3>
+                    <div class="price-tag">₹{{ product.price }}</div>
+                    <form method="POST" action="{% url 'cart_add' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="card-cta">Add to Cart +</button>
+                    </form>
+                    {% if product.slug %}
+                        <a href="{% url 'product_detail' product.slug %}" class="card-sublink">View Details →</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% endwith %}
+{% endwith %}
+{% endblock %}
