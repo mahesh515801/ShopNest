@@ -167,40 +167,40 @@ Screenshots of the application will be added here.
 
 ### Home Page
 
-![alt text](image-1.png)
+![Home page](media/products/image-1.png)
 
 ### Product Listing
 
-![alt text](image-2.png)
+![Product Listing](media/products/image-2.png)
 
 ### Product Details
 
-![alt text](image-4.png)
+![Product Details](media/products/image-4.png)
 
 ### Shopping Cart
 
-![alt text](image-5.png)
+![Shopping Cart](media/products/image-5.png)
 
 ### Checkout
 
-![alt text](image-6.png)
+![checkout](media/products/image-6.png)
 
 ### Wishlist
 
-![alt text](image-7.png)
+![wishlist](media/products/image-7.png)
 
 ### My Account
 
-![alt text](image-8.png)
+![My Account](media/products/image-8.png)
 
 ### Order History
 
-![alt text](image.png)
+![Order History](media/products/image.png)
 
 ### Login & Registration
 
-![alt text](image-10.png)
-![alt text](image-9.png)
+![Login](media/products/image-10.png)
+![Register](media/products/image-9.png)
 
 ---
 
